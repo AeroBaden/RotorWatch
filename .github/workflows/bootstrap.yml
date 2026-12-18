@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   bootstrap:
+    if: github.event.head_commit.message != 'Import RotorWatch source and Android project'
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -26,7 +27,7 @@ jobs:
           curl -fsSL --retry 5 --retry-delay 5 "$DIRECT" -o /tmp/src.tar.gz
           echo "a7ee7b00c696d5bb7921dc538e4c15ad755feb30e50311ac722e939e926fb05a  /tmp/src.tar.gz" | sha256sum -c -
           tar -xzf /tmp/src.tar.gz -C .
-          rm -f .github/workflows/bootstrap.yml
+          rm -f .github/workflows/android.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
